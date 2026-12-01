@@ -127,7 +127,7 @@ storyTldr: [
 
   "Deepening my Snowflake & data engineering skills through their Hands-On Essentials series.",
  
-  "Working across Product, UI/UX, Web Development, Data, and Creative Direction at Backpackers Destinations.",
+  "Working across Product, UI/UX, Web Development, Data, Creative Direction at Backpackers Destinations.",
 
   "Currently building and shaping Gear Station, a rental venture under Backpackers Destinations, across product, technology, design, and business operations."
 
@@ -168,7 +168,7 @@ timeline: [
  {
     year: "2026",
     label:
-      "Working across Backpackers Destinations and Gear Station, its rental venture, while building products, digital experiences, and business systems across technology, design, and data.",
+      "Working across **Backpackers Destinations and Gear Station**, building products and digital experiences across technology, design, and data.",
   },
  
   
