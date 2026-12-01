@@ -284,6 +284,13 @@ timeline: [
   /* EXPERIENCE */
 
   experience: [
+     {
+      company: "Backpackers Destinations",
+      role: "Product, Technology & Design Associate",
+      period: "May 2026 — Present · Hyderabad",
+      description:
+"A freelance, cross-functional role spanning Product, UI/UX, Web Development, Data, and Creative Direction at a travel and experiences startup. I contribute to shaping the startup’s digital presence through product experiences, website development, brand identity, marketing creatives, analytics, dashboards, and product strategy, working across both customer-facing experiences and broader business initiatives."
+     },
     {
       company: "EvoAstra Ventures Pvt. Ltd.",
       role: "Data Science Intern",
