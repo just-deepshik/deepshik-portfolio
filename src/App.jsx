@@ -304,6 +304,20 @@ timeline: [
   /* PROJECTS */
 
   projects: [
+   {
+  name: "Backpackers Destinations - Travel & Experiences Startup",
+  tag: "Product, Technology & Design Associate · Freelance",
+  description:
+    "Contributing across product, technology, UI/UX, web development, data, and creative direction to build digital experiences, strengthen the brand, and support the growth of a travel and experiences startup.",
+  url: "https://www.backpackersdestinations.in/",
+},
+{
+    name: "Gear Station",
+    tag: "Rental Platform · Venture of Backpackers Destinations",
+    description:
+      "A rental platform for cameras, GoPros, riding gear, bike accessories, and outdoor equipment. Contributing across product strategy, UI/UX, web development, branding, data, and business operations.",
+    url: "https://www.gearstation.in/",
+  },
     {
       name: "Beyond Accuracy: Robust & Explainable IoT IDS",
       tag: "Research Paper · Accepted · Presented · Deployed",
