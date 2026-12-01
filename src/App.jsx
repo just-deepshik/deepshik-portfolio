@@ -108,8 +108,10 @@ const CONTENT = {
     "It started with curiosity — wanting to understand not just how things work, but how they could work better. During my Computer Science journey, that curiosity led me across data engineering, software & web development, and UI/UX design, where I found myself equally drawn to solving technical problems and creating meaningful digital experiences.",
 
     "I've worked on building a Snowflake-based data platform, designing ETL pipelines with Talend, SQL, and Python, and turning raw, inconsistent data into reliable insights through Tableau. Along the way, I've also explored software development through a computer vision application and worked on a machine learning project focused on IoT security that evolved into a published research paper.",
+   
+    "Today, I work at the intersection of data, technology, and design through my work with Backpackers Destinations, a travel and experiences startup, and Gear Station, its rental venture. My work spans product strategy, UI/UX, web development, branding, data analytics, dashboards, and business operations — bringing together the technical and creative sides of how digital products are built.",
 
-    "Today, I enjoy working at the intersection of data, technology, and design — whether that's building reliable data systems, developing applications, or designing clean and intuitive experiences. I'm still learning, still experimenting, and always looking for better ways to turn ideas into something useful.",
+    "I'm still learning, still experimenting, and always looking for better ways to turn ideas into something useful.",
   ],
 
 storyTldr: [
@@ -123,7 +125,13 @@ storyTldr: [
 
   "Exploring the intersection of data, development, and design to build useful digital experiences.",
 
-  "Currently deepening my Snowflake & data engineering skills through their Hands-On Essentials series.",
+  "Deepening my Snowflake & data engineering skills through their Hands-On Essentials series.",
+ 
+  "Working across Product, UI/UX, Web Development, Data, and Creative Direction at Backpackers Destinations.",
+
+  "Currently building and shaping Gear Station, a rental venture under Backpackers Destinations, across product, technology, design, and business operations."
+
+
 ],
 
 timeline: [
@@ -157,6 +165,12 @@ timeline: [
     label:
       "Graduated — deepening Snowflake & data engineering skills while exploring development and design",
   },
+ {
+    year: "2026",
+    label:
+      "Working across Backpackers Destinations and Gear Station, its rental venture, while building products, digital experiences, and business systems across technology, design, and data.",
+  },
+ 
   
 ],
 
