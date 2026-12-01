@@ -129,8 +129,7 @@ storyTldr: [
  
   "Working across Product, UI/UX, Web Development, Data, Creative Direction at Backpackers Destinations.",
 
-  "Currently building and shaping Gear Station, a rental venture under Backpackers Destinations, across product, technology, design, and business operations."
-
+  "Currently building 'Gear Station', a rental venture under 'Backpackers Destinations', across product, technology, and design.",
 
 ],
 
@@ -168,7 +167,7 @@ timeline: [
  {
     year: "2026",
     label:
-      "Working across **Backpackers Destinations and Gear Station**, building products and digital experiences across technology, design, and data.",
+      "Working across Backpackers Destinations and Gear Station, building products and digital experiences across technology, design, and data.",
   },
  
   
