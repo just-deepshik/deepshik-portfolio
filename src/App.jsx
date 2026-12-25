@@ -16,6 +16,7 @@ import {
   BriefcaseBusiness,
   FolderKanban,
   Camera,
+  ArrowUpRight,
   Phone,
   FileText,
   MapPin,
@@ -219,6 +220,9 @@ timeline: [
   /* PHOTOGRAPHY */
 
   showPhotography: true,
+
+  // Add the independently deployed photography website URL when it is ready.
+  photographyPortfolioUrl: "",
 
   photographyHeading:
     "And outside of data, I love Photography...",
@@ -4070,6 +4074,49 @@ function dist2(a, b) {
   return Math.hypot(a.x - b.x, a.y - b.y);
 }
 
+// Keep the gateway visible while the independent photography website is being built.
+function PhotographyGateway({ url }) {
+  const destination = typeof url === "string" ? url.trim() : "";
+  const isReady = destination.startsWith("https://");
+  const content = (
+    <>
+      <span className="dk-photo-gateway__icon">
+        <Camera size={21} strokeWidth={1.7} aria-hidden="true" />
+      </span>
+      <span className="dk-photo-gateway__copy">
+        <span className="dk-photo-gateway__title">Photography Portfolio</span>
+        <span className="dk-photo-gateway__subtitle">
+          {isReady ? "Explore my visual world" : "Coming soon"}
+        </span>
+      </span>
+      <span className="dk-photo-gateway__arrow">
+        <ArrowUpRight size={20} strokeWidth={1.8} aria-hidden="true" />
+      </span>
+    </>
+  );
+
+  return isReady ? (
+    <a
+      className="dk-photo-gateway"
+      href={destination}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Open Photography Portfolio in a new tab"
+    >
+      {content}
+    </a>
+  ) : (
+    <button
+      className="dk-photo-gateway"
+      type="button"
+      disabled
+      aria-label="Photography Portfolio — coming soon"
+    >
+      {content}
+    </button>
+  );
+}
+
 export default function Portfolio() {
   const [dark, setDark] = useState(false);
   const [narrativeBringDownActive, setNarrativeBringDownActive] = useState(false);
@@ -5862,6 +5909,81 @@ export default function Portfolio() {
           backdrop-filter: blur(8px);
           -webkit-backdrop-filter: blur(8px);
           pointer-events: none;
+        }
+
+        /* Scoped to the photography gateway; the existing tech themes are untouched. */
+        .dk-photo-gateway {
+          box-sizing: border-box;
+          position: relative;
+          isolation: isolate;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          width: min(100%, 410px);
+          min-height: 68px;
+          margin: 0 auto 28px;
+          padding: 8px 9px 8px 10px;
+          text-align: left;
+          font: inherit;
+          appearance: none;
+          cursor: pointer;
+          border-radius: 999px;
+          border: 1px solid rgba(198, 237, 160, .37);
+          background:
+            linear-gradient(100deg, rgba(10, 31, 19, .94) 8%, rgba(19, 56, 30, .88) 52%, rgba(10, 32, 17, .68)),
+            url("/leaf.jpeg") 65% 52% / cover;
+          color: #f2f6e9;
+          text-decoration: none;
+          box-shadow: inset 0 1px 0 rgba(255,255,255,.17), inset 0 -1px 0 rgba(24,54,28,.6), 0 10px 30px rgba(0,0,0,.19);
+          backdrop-filter: blur(16px) saturate(135%);
+          -webkit-backdrop-filter: blur(16px) saturate(135%);
+          transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+        }
+        .dk-photo-gateway:not(:disabled):hover {
+          transform: translateY(-2px);
+          border-color: rgba(202, 239, 160, .75);
+          box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 12px 32px rgba(26,94,41,.22);
+        }
+        .dk-photo-gateway:disabled { cursor: not-allowed; opacity: 1; }
+        .dk-photo-gateway:focus-visible {
+          outline: 2px solid #c3ed9a;
+          outline-offset: 4px;
+        }
+        .dk-photo-gateway__icon, .dk-photo-gateway__arrow {
+          flex: none;
+          display: grid;
+          place-items: center;
+          border-radius: 50%;
+        }
+        .dk-photo-gateway__icon {
+          width: 46px;
+          height: 46px;
+          border: 1px solid rgba(219,244,190,.27);
+          color: #d9efbe;
+          background: rgba(209,240,180,.13);
+        }
+        .dk-photo-gateway__copy { display: flex; flex: 1; flex-direction: column; min-width: 0; gap: 3px; }
+        .dk-photo-gateway__title { font-size: 15px; font-weight: 650; line-height: 1.25; }
+        .dk-photo-gateway__subtitle { color: #c0d1b9; font-size: 12px; line-height: 1.3; }
+        .dk-photo-gateway__arrow { width: 42px; height: 42px; background: #c7e9a2; color: #163021; transition: transform .24s ease; }
+        .dk-photo-gateway:not(:disabled):hover .dk-photo-gateway__arrow { transform: rotate(6deg); }
+        /* Desktop: match the width of the existing Gallery container. */
+        @media (min-width: 640px) {
+          .dk-photo-gateway {
+            width: 100%;
+            margin-inline: auto;
+          }
+        }
+        @media (max-width: 420px) {
+          .dk-photo-gateway { min-height: 64px; gap: 9px; padding: 7px 8px; }
+          .dk-photo-gateway__icon { width: 42px; height: 42px; }
+          .dk-photo-gateway__arrow { width: 37px; height: 37px; }
+          .dk-photo-gateway__title { font-size: 14px; }
+          .dk-photo-gateway__subtitle { font-size: 11px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .dk-photo-gateway, .dk-photo-gateway__arrow { transition: none; }
+          .dk-photo-gateway:not(:disabled):hover, .dk-photo-gateway:not(:disabled):hover .dk-photo-gateway__arrow { transform: none; }
         }
 
         .creative-category-card {
@@ -13349,6 +13471,8 @@ lift={isMobile ? 12 : 30}
               <Camera size={18} />
               {CONTENT.photographyHeading}
             </h2>
+
+            <PhotographyGateway url={CONTENT.photographyPortfolioUrl} />
 
             <h3
               className="font-display"
